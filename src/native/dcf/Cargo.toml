@@ -1,0 +1,16 @@
+[package]
+name = "shiyan_dcf"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+fss-rs = { version = "=0.6.0", default-features = false, features = ["prg", "stable"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

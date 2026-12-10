@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-20T15:27:31.724609+08:00",
+  "category": "Measured",
+  "scope": "CPU plaintext extraction and exact fixed-point reference only",
+  "cryptographic_execution": "Not measured",
+  "model_structure_modified": false,
+  "weights_path": "yolov8s.pt",
+  "weights_sha256": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a",
+  "weights_origin": "user/local checkpoint; hash recorded, no remote authenticity claim",
+  "image_path": "bus.jpg",
+  "image_sha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63",
+  "image_origin": "ultralytics package assets/bus.jpg",
+  "layer_name": "model.0",
+  "original_activation": "SiLU",
+  "reference_activation": "ReLU (separate boundary reference; original model unchanged)",
+  "model_state_sha256_before_after": "9679111b33388dd08d7a694131da6408fd2a898cb55c02e4d4c8ad1b013aa4d5",
+  "batch_norm_folded": true,
+  "bn_eps": 0.001,
+  "input_tensor_shape": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "weight_tensor_shape": [
+    32,
+    3,
+    3,
+    3
+  ],
+  "bias_tensor_shape": [
+    32
+  ],
+  "output_tensor_shape": [
+    1,
+    32,
+    320,
+    320
+  ],
+  "kernel_size": [
+    3,
+    3
+  ],
+  "stride": [
+    2,
+    2
+  ],
+  "padding": [
+    1,
+    1
+  ],
+  "dilation": [
+    1,
+    1
+  ],
+  "groups": 1,
+  "source_input_elements": 1228800,
+  "source_weight_elements": 864,
+  "layer_output_elements": 3276800,
+  "selected_output_elements": 4096,
+  "reduction_length": 27,
+  "requested_batch_size": 4096,
+  "selection_rule": "floor(arange(d)*total_output_elements/d), flattened NCHW; 0 selects all",
+  "batch_semantics": "d independent K-term dot products; x_float,W_float:[d,K], b_float:[d]",
+  "legacy_elementwise_runner_compatible": false,
+  "integer_storage": "int64 signed representatives; *_ring are uint32 modulo 2^32",
+  "f": 12,
+  "k": 32,
+  "rounding": "nearest, exact ties away from zero",
+  "fixed_affine_rule": "RN_away((sum(W_int*x_int) + b_int*4096)/4096); no per-product rounding",
+  "preprocessing": {
+    "imgsz": 640,
+    "letterbox": true,
+    "auto": false,
+    "color": "RGB",
+    "normalization": "uint8/255",
+    "layout": "NCHW"
+  },
+  "ranges": {
+    "x_int": {
+      "min": 0,
+      "max": 4080
+    },
+    "W_int": {
+      "min": -100062,
+      "max": 106657
+    },
+    "b_int": {
+      "min": -43277,
+      "max": 17715
+    },
+    "z_int": {
+      "min": -103009,
+      "max": 100385
+    }
+  },
+  "signed_output_domain_ok": true,
+  "ckks_domain_validated": false,
+  "max_abs_error_input_parameter_quantization": 0.013320848935407748,
+  "max_abs_error_after_output_rounding": 0.013421580785078158,
+  "max_abs_error_relu": 0.009878073283158706,
+  "bn_fold_vs_forward_max_abs_error": 1.7104596461869903e-05,
+  "patch_vs_conv2d_max_abs_error": 1.4654943925052066e-14,
+  "environment": {
+    "python": "3.10.21 | packaged by Anaconda, Inc. | (main, Aug 27 2026, 14:35:39) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "threads": 1,
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "ultralytics": "8.3.199",
+      "numpy": "1.26.4"
+    }
+  },
+  "source_sha256": {
+    "yolo_boundary.py": "4f0cc3b3ca3fcae5068a095981e943e8292f629c1bb25ab558152feac000f12e"
+  },
+  "limitation": "Selected outputs of one layer; not full YOLO private inference or a trained ReLU-model accuracy result",
+  "npz_sha256": "0b823d21b5f63e9620008d9ab12912d968754f8767f398b37d1e196bf299b94d",
+  "original_npz_sha256": "7f75dd708b23b967236e8dc1aac7b79d46445783e09d0b2592543634930ba9d3",
+  "migration": "Only historical path metadata normalized; all numerical arrays retained bit-for-bit."
+}

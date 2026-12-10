@@ -1,0 +1,23 @@
+{
+  "integer_bits": 32,
+  "fractional_bits": 12,
+  "primary_batch": 4096,
+  "relu_batches": [
+    1024,
+    4096
+  ],
+  "rtt_ms": [
+    0,
+    20,
+    80
+  ],
+  "warmups": 5,
+  "repetitions": 20,
+  "synthetic_seed": 20261011,
+  "endpoint_threads": 1,
+  "public_placeholder_bytes": 16384,
+  "timeout_seconds": 30,
+  "说明": "公开合成负载；不是核实过的 YOLO 张量。每次试验新会话、新遮罩、新 DCF 随机币及一次性 OT。",
+  "full_boundary_variant": "native",
+  "carry_optimized": true
+}

@@ -1,0 +1,22 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+-r requirements-plot.txt
+torch==2.9.1+cpu
+torchvision==0.24.1+cpu
+ultralytics==8.3.199
+opencv-python==4.11.0.86
+filelock==4.0.1
+fsspec==2026.9.0
+jinja2==3.1.6
+markupsafe==3.0.3
+networkx==3.4.2
+sympy==1.14.0
+pyyaml==6.0.2
+requests==2.34.2
+scipy==1.15.3
+polars==1.44.2
+polars-runtime-32==1.44.2
+ultralytics-thop==2.1.6
+certifi==2026.7.22
+charset-normalizer==3.5.1
+idna==3.20
+urllib3==2.8.0

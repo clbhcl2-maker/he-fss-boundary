@@ -1,0 +1,150 @@
+{
+  "fss-rs": {
+    "kind": "tar",
+    "url": "https://static.crates.io/crates/fss-rs/fss-rs-0.6.0.crate",
+    "destination": "sources/fss-rs",
+    "sha256": "09d5e080a737141dbf842dd04a76c5c977d6281fa0fcfe3ae4cc06829d85383d"
+  },
+  "libOTe": {
+    "kind": "tar",
+    "url": "https://codeload.github.com/osu-crypto/libOTe/tar.gz/2ed7b397e806f742042d16976c835567e09ae0dc",
+    "destination": "sources/libOTe",
+    "sha256": "dbcd1f3ddc754f5b42110c3ff7cacde0a30b238025d565fb60f9b502d7bdf072"
+  },
+  "cryptoTools": {
+    "kind": "tar",
+    "url": "https://codeload.github.com/ladnir/cryptoTools/tar.gz/e0da07cda834a71576fc6dec47c8cecd1641e60a",
+    "destination": "sources/libOTe/cryptoTools",
+    "sha256": "9887bd0a3ae881c37656cc81152cea52dc56c2cd169d12b719f4df3eb35aa3bb"
+  },
+  "SCI": {
+    "kind": "tar",
+    "url": "https://codeload.github.com/mpc-msri/EzPC/tar.gz/f24bf3e022dde3493cf0ffe3ebd92dd73936b734",
+    "destination": "sources/EzPC",
+    "sha256": "1e64b6ef7a1d244491a86de8e42d758b00a22cc6d5dd7894cbefbbd49e06f9a3"
+  },
+  "coproto": {
+    "kind": "tar",
+    "url": "https://codeload.github.com/ladnir/coproto/tar.gz/ded64cbc51c041ee534e5c34a5a81135af455ce7",
+    "destination": "sources/libOTe/out/coproto",
+    "sha256": "2a934f9b0e9d0f13f5cc02f09164b9dd597a6c516599137ae44b23ab1e8297d5"
+  },
+  "macoro": {
+    "kind": "tar",
+    "url": "https://codeload.github.com/ladnir/macoro/tar.gz/91fc6b42ff719c681713c6d9f7476b94fd822983",
+    "destination": "sources/libOTe/out/macoro",
+    "sha256": "8e9ee6b61c7ad1a15343f9ee854edff138eee2187e40451d2ab7da7182073771"
+  },
+  "libdivide": {
+    "kind": "tar",
+    "url": "https://codeload.github.com/ridiculousfish/libdivide/tar.gz/refs/tags/v5.2.0",
+    "destination": "sources/libOTe/out/libdivide",
+    "sha256": "73ae910c4cdbda823b7df2c1e0e1e7427464ebc43fc770b1a30bb598cb703f49"
+  },
+  "clang": {
+    "kind": "conda",
+    "url": "https://conda.anaconda.org/conda-forge/win-64/clang-20-20.1.8-default_hfe1f49e_17.conda",
+    "destination": "tools/clang",
+    "sha256": "9f5f52b9ba62da310ce1701418f9a3788fa9b8106eb4d3499cc3af6579fb7612"
+  },
+  "openmp": {
+    "kind": "conda",
+    "url": "https://conda.anaconda.org/conda-forge/win-64/llvm-openmp-20.1.8-hfa2b4ca_3.conda",
+    "destination": "tools/openmp",
+    "sha256": "50383eba4c03ed30715009cceaad0688a7d641e5bbe07fff74a212a629d8455c"
+  },
+  "gmp": {
+    "kind": "conda",
+    "url": "https://conda.anaconda.org/conda-forge/win-64/gmp-6.3.0-hbc858fe_3.conda",
+    "destination": "tools/gmp",
+    "sha256": "4d5c62e6694cfc3433fb6fa09bb238db078204a19b16ee7f922073da6fd0220f"
+  },
+  "eigen": {
+    "kind": "tar",
+    "url": "https://codeload.github.com/eigenteam/eigen-git-mirror/tar.gz/refs/tags/3.3.7",
+    "destination": "tools/eigen",
+    "sha256": "a8d87c8df67b0404e97bcef37faf3b140ba467bc060e2b883192165b319cea8d"
+  },
+  "openssl": {
+    "kind": "conda",
+    "url": "https://repo.anaconda.com/pkgs/main/win-64/openssl-3.0.16-h3f729d1_0.conda",
+    "destination": "tools/openssl",
+    "sha256": "27941fbec3fab999105c4a26cd999318b92da39031b1b4c15872a251e436a970"
+  },
+  "function2": {
+    "kind": "tar",
+    "url": "https://codeload.github.com/Naios/function2/tar.gz/02ca99831de59c7c3a4b834789260253cace0ced",
+    "destination": "sources/libOTe/out/function2",
+    "sha256": "d562a393dcc57cca69e4e57cbacc2a07a11384f6e77d4bd35f7146a07adbdf59"
+  },
+  "span-lite": {
+    "kind": "tar",
+    "url": "https://codeload.github.com/martinmoene/span-lite/tar.gz/2987dd8d3b8fe7c861e3c3f879234cc1c412f03f",
+    "destination": "sources/libOTe/out/span-lite",
+    "sha256": "84030ebec99dcfa29c75453059efc61bb81a699d163078377a8e49163981af22"
+  },
+  "msvc-0": {
+    "kind": "zip",
+    "url": "https://download.visualstudio.microsoft.com/download/pr/c610cd8c-801b-44b8-a80a-82cc382aeb43/852382a9aa73502b7849c1bcadfb603ba7175c4e8b60e6aba03c7de711d4ece5/Microsoft.VC.14.44.17.14.CRT.Headers.base.vsix",
+    "sha256": "852382a9aa73502b7849c1bcadfb603ba7175c4e8b60e6aba03c7de711d4ece5",
+    "destination": "tools/msvc",
+    "strip_prefix": "Contents/",
+    "version": "14.44.35220",
+    "id": "Microsoft.VC.14.44.17.14.CRT.Headers.base"
+  },
+  "msvc-1": {
+    "kind": "zip",
+    "url": "https://download.visualstudio.microsoft.com/download/pr/67cf767c-5e71-47c2-a54a-cd5631e28942/f01f701a7bcd9587a340898c851424f6a52bb913a70c185ff0d5bf0288c5831a/Microsoft.VC.14.44.17.14.CRT.x64.Desktop.base.vsix",
+    "sha256": "f01f701a7bcd9587a340898c851424f6a52bb913a70c185ff0d5bf0288c5831a",
+    "destination": "tools/msvc",
+    "strip_prefix": "Contents/",
+    "version": "14.44.35226",
+    "id": "Microsoft.VC.14.44.17.14.CRT.x64.Desktop.base"
+  },
+  "msvc-2": {
+    "kind": "zip",
+    "url": "https://download.visualstudio.microsoft.com/download/pr/aa209763-134c-427b-9960-9ca54ccc1734/f4ad3cee4ef18e9f36382399261de27be6910ab3467178d7e687377ec841306d/Microsoft.VC.14.44.17.14.Tools.HostX64.TargetX64.base.vsix",
+    "sha256": "f4ad3cee4ef18e9f36382399261de27be6910ab3467178d7e687377ec841306d",
+    "destination": "tools/msvc",
+    "strip_prefix": "Contents/",
+    "version": "14.44.35229",
+    "id": "Microsoft.VC.14.44.17.14.Tools.HostX64.TargetX64.base"
+  },
+  "microsoft.windows.sdk.cpp": {
+    "kind": "zip",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp/10.0.26100.3916/microsoft.windows.sdk.cpp.10.0.26100.3916.nupkg",
+    "destination": "tools/windows-sdk",
+    "version": "10.0.26100.3916",
+    "sha256": "21dfb5db3397425ee428e0fd54cedc51af52ddd10c82433a7cdb483ecbb284ad"
+  },
+  "microsoft.windows.sdk.cpp.x64": {
+    "kind": "zip",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp.x64/10.0.26100.3916/microsoft.windows.sdk.cpp.x64.10.0.26100.3916.nupkg",
+    "destination": "tools/windows-sdk",
+    "version": "10.0.26100.3916",
+    "sha256": "ce31d6d47c1333c79501814538ad5f9dbdfb78ac0123fb0ec7978fccbc6a7e82"
+  },
+  "microsoft.windows.sdk.buildtools": {
+    "kind": "zip",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.buildtools/10.0.26100.3916/microsoft.windows.sdk.buildtools.10.0.26100.3916.nupkg",
+    "destination": "tools/windows-sdk",
+    "version": "10.0.26100.3916",
+    "sha256": "9cb064e5815cd3f3ae89ee223c82f7091be0caa07507e38b871137e4ea3d5d33"
+  },
+  "msvc-resources": {
+    "kind": "zip",
+    "url": "https://download.visualstudio.microsoft.com/download/pr/aa209763-134c-427b-9960-9ca54ccc1734/603375e4d6d639bc6e0a7d0d657b17e0c3b72e52450f78eb41e987f40c3b5305/Microsoft.VC.14.44.17.14.Tools.HostX64.TargetX64.Res.base.enu.vsix",
+    "sha256": "603375e4d6d639bc6e0a7d0d657b17e0c3b72e52450f78eb41e987f40c3b5305",
+    "destination": "tools/msvc",
+    "strip_prefix": "Contents/",
+    "version": "14.44.35229"
+  },
+  "msvc-import-libs": {
+    "kind": "zip",
+    "url": "https://download.visualstudio.microsoft.com/download/pr/67cf767c-5e71-47c2-a54a-cd5631e28942/50d68caa9bba363d6209bf5fc8a572f013c9f370f6e203f36f04e3d84f5083ca/Microsoft.VC.14.44.17.14.CRT.x64.OneCore.Desktop.base.vsix",
+    "sha256": "50d68caa9bba363d6209bf5fc8a572f013c9f370f6e203f36f04e3d84f5083ca",
+    "destination": "tools/msvc",
+    "strip_prefix": "Contents/",
+    "version": "14.44.35226"
+  }
+}
