@@ -1,67 +1,189 @@
-# HE–FSS boundary experiments
+# HE–FSS Boundary Experiments
 
-Windows x64 的真实密码边界实验：CKKS 仿射/卷积抽样点积、分阶段有限转换、DCF/双向 OT 或 SCI 整数 ReLU、GC 安全进位、双密文回流。保留 baseline/circuit/native 消融、认证建链与随机 OT 捎带、预处理方监听/记录保护和小数残差演示。
+A Windows x64 research implementation of a secure computation boundary combining CKKS affine computation, finite-precision conversion, integer ReLU, secure carry computation, and ciphertext return.
 
-真实样例是 YOLOv8s 首层 Conv+BN 的4096个抽样输出，每个27项点积；原模型 SiLU 不变，另测 ReLU。范围是单边界原型，完整多层密态 YOLO 检测与统一数值/组合安全证明不在已实现范围内。
+The repository includes:
 
-## 安装与构建
+- DCF and bidirectional OT for integer ReLU, with SCI integer ReLU as a comparison backend.
+- Baseline, circuit-optimized, and native-optimized finite-boundary implementations.
+- Authenticated channel establishment and random OT initialization piggybacking experiments.
+- Demonstrations of preprocessing-party eavesdropping, record protection, and fractional residuals.
+- A pre-extracted YOLOv8s first-layer Conv+BN workload, correctness tests, and statistical analysis tools.
 
-需要 Windows x64、AVX2/AES/PCLMUL CPU、Python **3.10 x64**、Rust **1.98.1** MSVC 工具链。MSVC 14.44、SDK、Clang20.1.8、OpenSSL3.0.16 和作者依赖由脚本按固定地址及 SHA256 下载到仓库外，无系统级安装。源项目路径不参与运行或构建。
+The implemented scope is a single affine–ReLU boundary. Full-network encrypted YOLO inference and a uniform numerical or compositional security proof are outside this scope. The sample contains 4,096 outputs, each corresponding to a 27-term dot product. The original model retains SiLU; ReLU is evaluated separately at the selected boundary.
+
+## Requirements
+
+- Windows x64 and a CPU supporting AVX2, AES, and PCLMUL.
+- Python **3.10 x64**.
+- Rust **1.98.1** with the `x86_64-pc-windows-msvc` target.
+
+The build scripts download pinned MSVC 14.44, Windows SDK, Clang 20.1.8, OpenSSL 3.0.16, and upstream dependencies using fixed URLs and SHA-256 checksums. Tools are stored outside the repository without a system-wide installation.
+
+## Installation and build
+
+Run these commands in PowerShell from the repository root. Python 3.10 must be available as `python`; alternatively, pass its absolute path to `-Python`.
 
 ```powershell
-# Python 3.10 已在 PATH；也可 -Python 指定其绝对路径
+# Choose a dependency directory outside the repository.
+$env:HEFSS_HOME = 'E:/he-fss-deps'
+
 ./scripts/install.ps1 -Python python -Build -Plot
-# Rust 已在 PATH，或将 rustc/cargo 放在 $env:HEFSS_HOME/tools/rust/bin
+
+# rustc and cargo must be on PATH, or under HEFSS_HOME/tools/rust/bin.
 ./scripts/build.ps1
 ./run.ps1 check
 ```
 
-默认外部目录为仓库同级 `<仓库名>-local`；可在所有命令前设置 `$env:HEFSS_HOME='E:/he-fss-deps'`。里面分开保存 `venv`、`tools`、`sources`、`stage`、`cargo`、`build`、`native`、`downloads` 和 `outputs`。`HEFSS_OUTPUT_DIR` 可另外指定输出位置。不要把 HEFSS_HOME 放进仓库。
+Replace `E:/he-fss-deps` with a suitable location on your computer. Set `HEFSS_HOME` again when opening a new PowerShell session.
 
-核心依赖在 requirements.txt，测试在 requirements-dev.txt；构建、绘图、可选模型提取分别在 requirements-build/plot/extract.txt。**默认使用预提取样例，不需要 PyTorch、Ultralytics 或训练环境。** `./scripts/build.ps1 -Offline` 仅跳过原生源码/工具包下载；首次Cargo编译仍可能下载锁定crate。Rust未安装时，可先用官方rustup安装 `1.98.1-x86_64-pc-windows-msvc`。
+If unset, `HEFSS_HOME` defaults to a sibling directory named `<repository-directory-name>-local`. It contains `venv`, `tools`, `sources`, `stage`, `cargo`, `build`, `native`, `downloads`, and `outputs`. Set `HEFSS_OUTPUT_DIR` to override the output location separately.
 
-## 实验入口
+If using rustup, install and select the required toolchain from the repository root:
 
 ```powershell
-./run.ps1 check                         # 测试+真实后端小检查+4096真实点积两路径/两RTT
-./run.ps1 real --check-only             # 同一真实样例，DCF/OT与SCI，本机/仿真80ms各一次
-./run.ps1 real                          # 各条件5预热+20正式，含完整边界/内嵌ReLU统计
-./run.ps1 synthetic --smoke             # 64元素三版本与两种进位回流功能检查
-./run.ps1 synthetic                     # 完整受控三版本消融；保留所有正式记录
-./run.ps1 relu --smoke                  # 独立DCF/OT和SCI整数ReLU
-./run.ps1 channel --smoke               # A1/A2建链及A2/A3随机OT捎带
-./run.ps1 demos --smoke                 # 监听与残差演示
-./run.ps1 good-event --check-only       # 精确余量观测，另检查协议输出错误
-./run.ps1 stats --input <输出目录> --plot
-# 功能样本只能这样画图，不能作为正式性能结论
-./run.ps1 stats --input <功能检查目录> --functional --plot
+rustup toolchain install 1.98.1-x86_64-pc-windows-msvc --profile minimal
+rustup override set 1.98.1-x86_64-pc-windows-msvc
 ```
 
-`check` 和真实批次支持 `--output <新目录> --resume`。检查按步骤保存结果；已失败记录不会静默重测。代码、参数或DLL变化后使用新输出目录。正式统计仍为5次预热/20次测量、样本标准差；功能检查不构成性能统计。
+`./scripts/build.ps1 -Offline` skips native source and tool archive downloads. Cargo may still need network access if the locked crates are not cached.
 
-在线计时从C上传输入密文到S完成回流密文内存序列化。注册、输入加密、预处理、磁盘写入与独立验收在在线之外。字节计真实应用帧一次，含帧长/认证/nonce/tag，不含TCP/IP头。80ms由延迟代理仿真。
+| Dependency file | Purpose |
+|---|---|
+| `requirements.txt` | Core experiments |
+| `requirements-dev.txt` | Core dependencies and tests |
+| `requirements-build.txt` | Native build tools |
+| `requirements-plot.txt` | Plotting |
+| `requirements-extract.txt` | Optional model-based workload extraction |
 
-## 数据、数值与可选提取
+**Core experiments use the included sample without installing PyTorch or Ultralytics.**
 
-唯一小样例及来源 JSON 在 `results/workloads/yolov8s_bus_model0_f12_verified.*`；参数集中在 `configs/experiment.json`，余弦表为固定p40。k32/f12和半整数远离零取整不变；合成输入scale2^30/shift58，真实输入2^44、转换scale2^38/shift66。不要只改配置位宽就宣称支持新语义。
+## Experiments
+
+```powershell
+# Tests, native backend checks, and both activation paths at both RTT settings.
+./run.ps1 check
+
+# One run per activation path and RTT condition: local and simulated 80 ms.
+./run.ps1 real --check-only
+
+# Five warm-ups and 20 measured runs per condition.
+# Includes complete-boundary and embedded-ReLU statistics.
+./run.ps1 real
+
+# Small checks for three boundary variants and two carry-return variants.
+./run.ps1 synthetic --smoke
+
+# Full controlled implementation ablation.
+./run.ps1 synthetic
+
+# Standalone DCF/OT and SCI integer ReLU.
+./run.ps1 relu --smoke
+
+# Channel establishment and random OT initialization piggybacking.
+./run.ps1 channel --smoke
+
+# Eavesdropping and fractional-residual demonstrations.
+./run.ps1 demos --smoke
+
+# Exact numerical margins with separate protocol-output checks.
+./run.ps1 good-event --check-only
+```
+
+Omit `--smoke` from `relu`, `channel`, or `demos` to run their repeated experiment configurations.
+
+Generate statistics and plots from an experiment output directory:
+
+```powershell
+./run.ps1 stats --input 'E:/runs/experiment' --plot
+
+# Use --functional for small functional-check batches.
+./run.ps1 stats --input 'E:/runs/smoke-check' --functional --plot
+```
+
+Performance summaries use means and sample standard deviations. Functional-check batches establish execution and correctness for the tested cases and are not sufficient for performance conclusions.
+
+### Outputs and resuming
+
+Outputs default to `HEFSS_HOME/outputs`. Use `--output` to select a new directory:
+
+```powershell
+./run.ps1 real --check-only --output 'E:/runs/real-check'
+```
+
+The `check` command and real-workload batches support resuming interrupted runs. Repeat the same command and options with `--resume`:
+
+```powershell
+./run.ps1 real --check-only --output 'E:/runs/real-check' --resume
+```
+
+Progress is saved after each check. Failed records are retained and are not silently rerun. Use a new output directory after changing source code, configuration, or native DLLs.
+
+## Workload and numerical conventions
+
+The sample and its provenance metadata are stored at:
+
+```text
+results/workloads/yolov8s_bus_model0_f12_verified.npz
+results/workloads/yolov8s_bus_model0_f12_verified.json
+```
+
+Experiment settings are in `configs/experiment.json`. The finite cosine table is in `configs/finite_cosine_p40.npy`.
+
+The validated configuration uses a 32-bit integer ring, 12 fractional bits, and rounding to nearest with half-integer ties away from zero. Synthetic experiments use input scale `2^30` and rounding shift `58`. The real workload uses input scale `2^44`, conversion-input scale `2^38`, and rounding shift `66`. Finite decoding uses `p = 40`.
+
+Changing configuration fields alone does not establish support for another numerical regime.
+
+### Optional extraction
+
+Install the extraction dependencies and provide a checkpoint and image:
 
 ```powershell
 ./scripts/install.ps1 -Python python -Extract
-./run.ps1 extract --weights E:/models/yolov8s.pt --image E:/images/bus.jpg --output E:/runs/new.npz
-# 可选Conv+BN/patch映射测试，不下载模型或训练
+./run.ps1 extract --weights 'E:/models/yolov8s.pt' --image 'E:/images/bus.jpg' --output 'E:/runs/new-workload.npz'
+
+# Optional Conv+BN and patch-mapping test.
 & "$env:HEFSS_HOME/venv/Scripts/python.exe" -B -m pytest tests/optional/test_yolo_torch.py -q
 ```
 
-提取只做CPU前向、复制参数BN折叠及定点参考，不训练模型。模型/图片由使用者提供，来源哈希会记录。
+Extraction performs CPU inference, folds BN into copied convolution parameters, and constructs fixed-point references. It does not train a model. Checkpoint and image hashes are recorded. See `THIRD_PARTY.md` for the provenance limitations of the included sample.
 
-## 验收、已知问题和体积
+## Measurement conventions
 
-`check` 实际运行真实DCF、ROT、SCI和GC，覆盖原版/两种优化、进位、建链、两条真实激活路径及严格整数验收。检查输出包含逐项状态、源/DLL哈希和加载路径；中断可恢复，失败保留。新测量与旧论文结果分离，仓库不携带历史性能数字。
+Online timing starts when the client uploads the input ciphertexts and ends when the server finishes serializing the returned ciphertext in memory. Identity registration, initial input encryption, preprocessing, disk writes, and independent output validation are outside this interval.
 
-已知：原实现曾出现 G 三个谓词为true但实际转换整数错误的反例；根因尚未定位。本仓库不改变G定义、不放宽数值标准，`check/real`另检所有协议输出，`good-event`命令也会因协议错误而失败。最小回归见 tests/test_migration.py。历史原始记录校验与Word公式验收不属于当前源码仓库测试；已由新运行记录、trace与来源检查替代，旧材料没有复制进来。
+Communication counts actual application frames once, including framing, authentication fields, nonces, and tags. TCP/IP headers are excluded.
 
-源码与样例约1.75MiB（其中样例约1.21MiB），没有随目录捆绑环境、编译器、模型或构建产物。本机外部环境、可选CPU提取包、编译工具、源码及下载/构建缓存共约4.52GiB（逻辑文件大小，含全部缓存），不能将源码体积视为整个系统体积。各组件许可及固定来源见 THIRD_PARTY.md 和 licenses/。
+A delay proxy schedules each received frame for forwarding after the configured one-way delay and preserves order within each direction. Dependency batches are derived from communication traces.
 
-2026-11-04 Windows x64 验收：34项核心测试、1项可选卷积测试及21项公开入口/恢复检查通过。新提取的20个数值/布局数组与原样例逐字节一致；真实DCF/OT和SCI两路径在本机/仿真RTT80均通过严格整数验收。源目录57,215个文件的增删及大小/修改时间变化均为0；7份原生算法源码及41项Python算法结构与源项目一致。简要结果见 `VALIDATION.json`。这些是功能验收，不是论文性能复测。
+## Validation and known limitations
 
-SCI作者ABI不导出独立符号份额，该项标为未测；两条路径的转换、ReLU、进位和回流均按严格整数参考验收。
+The `check` command exercises actual DCF, random OT, SCI, and garbled-circuit backends. It covers implementation variants, rounding and carry behavior, authenticated channels, both real-workload activation paths, and strict integer-reference checks. Results include per-step status, source and DLL hashes, and runtime loading paths.
+
+The recorded Windows x64 validation dated **2026-11-04** passed 34 core tests, one optional convolution test, and 21 public-entry-point and recovery checks. Re-extraction reproduced 20 numerical and layout arrays exactly. See `VALIDATION.json` for the historical validation summary. The full formal performance matrix was not rerun in that validation.
+
+A historical run reported all three numerical good-event predicates as true while its conversion outputs were incorrect. The root cause remains unresolved. Numerical-margin observations therefore require independent protocol-output validation. The `check`, `real`, and `good-event` entry points retain these output checks. A regression test is included in `tests/test_migration.py`.
+
+The SCI adapter does not expose independent sign shares, so that check is marked unavailable. Conversion, ReLU, carry, and ciphertext-return checks remain part of the acceptance criteria.
+
+Historical paper measurements are not bundled in this repository. Newly generated measurements must be identified by their own configuration and run provenance.
+
+## Repository layout
+
+```text
+configs/             Experiment settings and pinned dependency sources
+licenses/            Third-party license texts
+results/workloads/   Pre-extracted workload and provenance
+scripts/             Installation, native builds, extraction, and audits
+src/                 Python orchestration and native C++/Rust adapters
+tests/               Core regression tests and optional extraction tests
+run.ps1              Experiment entry point
+```
+
+## Storage and licensing
+
+Source files and the sample occupy approximately **1.75 MiB**, including a **1.21 MiB** workload archive. Environments, compilers, model checkpoints, and build artifacts are stored separately.
+
+The external environment measured during the November 2026 validation occupied approximately **4.52 GiB** in logical file sizes, including optional CPU extraction packages and all download and build caches. Actual usage depends on installed options and cached artifacts.
+
+Project adaptations and the included YOLO-derived workload are distributed under **AGPL-3.0**. Upstream components retain their respective licenses. See `LICENSE`, `THIRD_PARTY.md`, and `licenses/`.
